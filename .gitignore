@@ -1,0 +1,12 @@
+# 运行产物
+outputs/
+scripts/outputs/
+
+# Python
+__pycache__/
+*.pyc
+
+# 日志与临时文件
+*.log
+search_checkpoint.json
+seen_hashes.json

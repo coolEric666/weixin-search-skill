@@ -1,0 +1,123 @@
+{
+  "_version": "2.0.0",
+  "_description": "微信公众号检索专用关键词配置（与 PaleoSearch research_directions.json 分离，互不影响）",
+  "_note": "v2.0 (2026-08-18)：search_queries 全量优化(基线匹配测试，覆盖率+48%)；whitelist_accounts 7→19(基线挖掘)；chinese_common_terms 71→81(6,100篇分词分析)。基线数据源：comprehensive_results_dedup.json(14,402条去重后，规范口径)；原始版已改名为 comprehensive_results_raw.json 存档。",
+  "_scoring": {
+    "academic_weight": 1,
+    "colloquial_weight": 2,
+    "colloquial_threshold": 1,
+    "academic_threshold": 3,
+    "min_score_threshold": 3,
+    "high_threshold": 10,
+    "medium_threshold": 5
+  },
+
+  "whitelist_accounts": [
+    {"name": "恒星日记", "directions": ["dir1","dir2","dir3"], "priority": 1},
+    {"name": "地球科学进展", "directions": ["dir1","dir2","dir3"], "priority": 1},
+    {"name": "天然有机质研究情报", "directions": ["dir1","dir3"], "priority": 1},
+    {"name": "Molecular Geobiology", "directions": ["dir1","dir3"], "priority": 1},
+    {"name": "石油地质青年", "directions": ["dir1","dir2"], "priority": 2},
+    {"name": "Marine Sedimentology", "directions": ["dir1","dir2","dir3"], "priority": 1},
+    {"name": "中国科学院地球环境研究所", "directions": ["dir2","dir3"], "priority": 1},
+    {"name": "生态与地理速报", "directions": ["dir1","dir2"], "priority": 2},
+    {"name": "土壤氮循环", "directions": ["dir1","dir3"], "priority": 2},
+    {"name": "海洋知圈", "directions": ["dir1","dir2","dir3"], "priority": 2},
+    {"name": "全球变化与碳氮循环", "directions": ["dir2","dir3"], "priority": 2},
+    {"name": "土壤观察", "directions": ["dir1"], "priority": 2},
+    {"name": "地学之家", "directions": ["dir1","dir2","dir3"], "priority": 2},
+    {"name": "中国地理学会", "directions": ["dir1","dir2","dir3"], "priority": 2},
+    {"name": "生态学者", "directions": ["dir2"], "priority": 2},
+    {"name": "环境人Environmentor", "directions": ["dir1","dir2","dir3"], "priority": 2},
+    {"name": "气象学家", "directions": ["dir2"], "priority": 2},
+    {"name": "中科院地质地球所", "directions": ["dir1","dir2","dir3"], "priority": 1},
+    {"name": "Molecular Geobiology CUG", "directions": ["dir1"], "priority": 1}
+  ],
+
+  "directions": {
+    "dir1_biomarker": {
+      "name": "脂类生物标志物",
+      "icon": "🧪",
+      "search_queries": ["正构烷烃-古环境", "正构烷烃-氢同位素", "叶蜡-氢同位素", "brGDGT-温度", "brGDGT-重建", "生物标志物-古环境"],
+      "academic_jargon": ["gdgt","brgdgt","tetraether","mbt","tex86","branched glycerol dialkyl","isoprenoid glycerol","archaeol","intact polar lipid","3-hydroxy fatty acid","n-alkane","leaf wax","alkenone","fatty acid biomarker","compound-specific isotope","lipid biomarker","membrane lipid","caldarchaeol","plfa","phospholipid fatty acid","hopane","hopanoid","sterol","lignin phenol","amino sugar","necromass","cutin","suberin","hplc-ms","gc-ms","irm-gcms"],
+      "chinese_common_terms": ["温度","细菌","脂肪酸","羟基","膜脂","表面温度","海水温度","甲烷","碳酸盐","有机质","沉积","微生物","古温度","远古","寒冷","温暖","甘油四醚","正构烷烃","叶蜡","烯酮","甾醇","藿烷","木质素","单体同位素","团簇同位素","海洋","生物","环境"]
+    },
+    "dir2_holocene": {
+      "name": "全新世气候",
+      "icon": "🌍",
+      "search_queries": ["全新世-气候", "石笋-季风", "气温-突变", "石笋-气候", "石笋-记录", "季风-变化"],
+      "academic_jargon": ["holocene thermal maximum","holocene temperature conundrum","8.2 ka","4.2 ka","younger dryas","human adaptation","archaeological climate","societal collapse","cultural response","settlement pattern","neolithic","bronze age","ancient civilization","prehistoric","early agriculture","domestication","anthropogenic","land use change","human impact","population dynamics","loess-paleosol","lake sediment","speleothem","pollen","charcoal"],
+      "chinese_common_terms": ["突变","文明","气温","气候变化","千年","之谜","史前","暖期","冰期","季风","干旱","洪水","文明史","彩陶","气候逆转","远古","古文明","新石器","青铜时代","聚落","崩溃","适应","气候之谜","气候","生态","全球","冻土","气象"]
+    },
+    "dir3_carbon": {
+      "name": "碳同位素",
+      "icon": "⚛️",
+      "search_queries": ["冻土-碳", "海洋-碳循环", "冻土-融化", "土壤有机碳-储量", "微生物-碳泵", "冻土-有机碳"],
+      "academic_jargon": ["carbon isotope","compound-specific carbon isotope","radiocarbon","soil organic carbon","c3/c4","carbon turnover","carbon sequestration","carbon burial","carbon-climate feedback","soil respiration","ecosystem carbon","peat carbon","permafrost carbon","dissolved organic carbon","particulate organic carbon","soil carbon stock","terrestrial carbon sink","mean residence time","isotope ratio mass spectrometry","ea-irms","gc-irms","ams radiocarbon","bomb 14c"],
+      "chinese_common_terms": ["土壤","微生物","固碳","排放","农田","湿地","变暖","融化","多年冻土","释放","碳泵","矿物","有机","碳库","碳汇","碳循环","碳十四","碳13","碳-14","14c","固碳秘密","碳保存","加速器质谱","地球","土壤有机"]
+    },
+    "dir4_conference": {
+      "name": "学术会议",
+      "icon": "🎤",
+      "standalone_queries": ["古气候-学术会议", "地学-研讨会", "地球科学-学术论坛", "有机地球化学-会议", "第四纪-大会"],
+      "keywords": ["学术会议","学术大会","研讨会","学术论坛","会议通知","征文","会议注册","报名","峰会","日程"]
+    },
+    "dir5_cfp": {
+      "name": "征稿信息",
+      "icon": "📝",
+      "standalone_queries": ["地球科学-征稿", "古气候-特刊", "有机地球化学-专刊", "地质-期刊投稿"],
+      "keywords": ["征稿启事","征稿","call for papers","特刊征稿","专刊征稿","投稿指南","征文通知","稿件征集","专刊"]
+    }
+  },
+
+  "info_types": {
+    "team_research": {
+      "name": "顶尖团队科研推介",
+      "icon": "🏆",
+      "queries": ["课题组-新发现", "成果推介-地质", "实验室-最新成果", "Nature-Science-解读"],
+      "keywords": ["论文解读","文献精读","课题分享","组会分享","新发文章","研究进展","最新成果","成果推介"]
+    },
+    "lab_news": {
+      "name": "课题组动态",
+      "icon": "🔬",
+      "queries": ["实验室-动态", "课题组-招新", "博士后-招聘", "科研岗位-地质"],
+      "keywords": ["招聘","博士后","科研助理","访问学生","招生","课题组","实验室"]
+    },
+    "literature_review": {
+      "name": "文献解读",
+      "icon": "📚",
+      "queries": ["综述-古气候", "进展-地球化学", "年度总结-论文", "文献导读-地质"],
+      "keywords": ["综述","进展","展望","文献导读","论文导读","年度总结","研究综述","annual review"]
+    }
+  },
+
+  "exclusion_rules": {
+    "medical_clinical": {
+      "display": "医学/临床",
+      "zh": ["癌症","肿瘤","化疗","手术","医院","临床","糖尿病","心血管","疫苗","免疫治疗","干细胞","药物","药剂","药品","诊疗","病理","肝炎","肝硬化","骨折","内科","外科"],
+      "en": ["cancer","tumor","clinical trial","therapy","diabetes","cardiovascular","vaccine","immunotherapy","pharmaceutical","drug delivery","patient"]
+    },
+    "engineering_materials": {
+      "display": "工程/材料",
+      "zh": ["锂电池","太阳能电池","催化剂","纳米材料","石墨烯","半导体","芯片","3d打印","光伏","稀土","合金","钛合金","钢结构","混凝土","机械工程","电气","轴承","齿轮"],
+      "en": ["battery","lithium","catalyst","nanoparticle","graphene","semiconductor","perovskite","solar cell","electrocataly","photocataly","transistor"]
+    },
+    "biology_molecular": {
+      "display": "分子生物学(非古)",
+      "zh": ["基因编辑","细胞培养","动物实验","小鼠模型","拟南芥","果蝇","斑马鱼","蛋白质组","代谢组","表观遗传","转录组","基因组"],
+      "en": ["crispr","gene editing","cell culture","mice model","zebrafish","arabidopsis","drosophila","proteom","metabolom","epigenet","transcriptom"],
+      "exception_keywords": ["古","第四纪","全新世","更新世","化石","沉积","岩芯"]
+    },
+    "irrelevant_nonacademic": {
+      "display": "非学术噪音",
+      "zh": ["电影","投资","股票","基金会","年会","报名费","招生简章","考研","录取","公务员","楼盘","装修","旅游","美食","养生","中医","星座","运势","娱乐","八卦","综艺","直播带货","电商","优惠","折扣","红包","抽奖","贷款","信用卡","保险","语文专题","重点项目","投资名单"]
+    }
+  },
+
+  "query_build_rules": {
+    "english_chinese_join": "-",
+    "note": "英文+中文用-连接防搜狗拆分（brGDGT-古温度）；纯中文用空格；单词英文需配强上下文词",
+    "max_pages_per_keyword": 100,
+    "consecutive_empty_stop": 3
+  }
+}
